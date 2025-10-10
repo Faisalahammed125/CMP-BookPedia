@@ -13,7 +13,6 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
@@ -44,15 +43,15 @@ class BookListViewModel(
 
     fun onAction(action: BookListAction) {
         when (action) {
-            is BookListAction.onBookClick -> {
+            is BookListAction.OnBookClick -> {
 
             }
 
-            is BookListAction.onSearchQueryChange -> {
+            is BookListAction.OnSearchQueryChange -> {
                 _state.update { it.copy(searchQuery = action.query) }
             }
 
-            is BookListAction.onTabSelected -> {
+            is BookListAction.OnTabSelected -> {
                 _state.update { it.copy(selectedTabIndex = action.tabIndex) }
             }
         }

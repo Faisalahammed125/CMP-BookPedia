@@ -42,7 +42,6 @@ import com.faisal.bookpedia.book.presentation.book_list.components.BookList
 import com.faisal.bookpedia.core.presentation.DarkBlue
 import com.faisal.bookpedia.core.presentation.DesertWhite
 import com.faisal.bookpedia.core.presentation.SandYellow
-import kotlinx.io.files.Path
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -54,7 +53,7 @@ fun BookListScreenRoot(
     val state = viewModel.state.collectAsStateWithLifecycle()
     BookListScreen(state.value, onAction = { action ->
         when (action) {
-            is BookListAction.onBookClick -> onBookClick(action.book)
+            is BookListAction.OnBookClick -> onBookClick(action.book)
             else -> viewModel.onAction(action)
         }
     })
@@ -71,7 +70,7 @@ fun BookListScreen(state: BookListState, onAction: (BookListAction) -> Unit) {
         pagerState.animateScrollToPage(state.selectedTabIndex)
     }
     LaunchedEffect(pagerState.currentPage) {
-        onAction(BookListAction.onTabSelected(pagerState.currentPage))
+        onAction(BookListAction.OnTabSelected(pagerState.currentPage))
     }
     Column(
         modifier = Modifier.fillMaxSize()
@@ -81,7 +80,7 @@ fun BookListScreen(state: BookListState, onAction: (BookListAction) -> Unit) {
     ) {
         BookSearchBar(
             searchQuery = state.searchQuery,
-            onSearchQueryChange = { onAction(BookListAction.onSearchQueryChange(it)) },
+            onSearchQueryChange = { onAction(BookListAction.OnSearchQueryChange(it)) },
             onImeSearch = { keyboardController?.hide() },
             modifier = Modifier.widthIn(max = 400.dp)
                 .fillMaxWidth()
@@ -115,7 +114,7 @@ fun BookListScreen(state: BookListState, onAction: (BookListAction) -> Unit) {
                 ) {
                     Tab(
                         selected = state.selectedTabIndex == 0,
-                        onClick = { onAction(BookListAction.onTabSelected(0)) },
+                        onClick = { onAction(BookListAction.OnTabSelected(0)) },
                         selectedContentColor = SandYellow,
                         unselectedContentColor = Color.Black.copy(alpha = 0.5f)
                     ) {
@@ -126,7 +125,7 @@ fun BookListScreen(state: BookListState, onAction: (BookListAction) -> Unit) {
                     }
                     Tab(
                         selected = state.selectedTabIndex == 1,
-                        onClick = { onAction(BookListAction.onTabSelected(1)) },
+                        onClick = { onAction(BookListAction.OnTabSelected(1)) },
                         selectedContentColor = SandYellow,
                         unselectedContentColor = Color.Black.copy(alpha = 0.5f)
                     ) {
@@ -175,7 +174,7 @@ fun BookListScreen(state: BookListState, onAction: (BookListAction) -> Unit) {
                                             BookList(
                                                 books = state.searchResult,
                                                 onBookClick = {
-                                                    onAction(BookListAction.onBookClick(it))
+                                                    onAction(BookListAction.OnBookClick(it))
                                                 },
                                                 modifier = Modifier.fillMaxSize(),
                                                 scrollState = searchResultListState
@@ -196,7 +195,7 @@ fun BookListScreen(state: BookListState, onAction: (BookListAction) -> Unit) {
                                     BookList(
                                         books = state.favoriteBooks,
                                         onBookClick = {
-                                            onAction(BookListAction.onBookClick(it))
+                                            onAction(BookListAction.OnBookClick(it))
                                         },
                                         modifier = Modifier.fillMaxSize(),
                                         scrollState = favouriteListState
