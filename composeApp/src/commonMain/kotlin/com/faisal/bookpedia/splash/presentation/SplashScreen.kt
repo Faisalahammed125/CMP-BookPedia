@@ -30,8 +30,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.faisal.bookpedia.core.util.Logger
 import com.faisal.bookpedia.splash.presentation.components.BookLogo
 import kotlinx.coroutines.delay
+
+private const val TAG = "SplashScreen"
 
 /**
  * Splash screen that displays when the app starts
@@ -41,6 +44,7 @@ import kotlinx.coroutines.delay
  */
 @Composable
 fun SplashScreen(onTimeout: () -> Unit) {
+    Logger.d(TAG, "SplashScreen composed")
     var startAnimation by remember { mutableStateOf(false) }
     var showContent by remember { mutableStateOf(true) }
     
@@ -66,10 +70,13 @@ fun SplashScreen(onTimeout: () -> Unit) {
     
     // Control splash screen lifecycle
     LaunchedEffect(Unit) {
+        Logger.i(TAG, "Starting splash screen animations")
         startAnimation = true
         delay(2500) // Display duration: 2.5 seconds
+        Logger.d(TAG, "Starting exit animation")
         showContent = false
         delay(400) // Wait for exit animation to complete
+        Logger.i(TAG, "Splash screen completed, triggering timeout callback")
         onTimeout()
     }
     
