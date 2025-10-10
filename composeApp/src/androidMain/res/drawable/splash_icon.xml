@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp"
+    android:height="288dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    
+    <!-- First book (Indigo) - tilted left -->
+    <group
+        android:translateX="75"
+        android:translateY="100"
+        android:pivotX="12"
+        android:pivotY="35"
+        android:rotation="-8">
+        <path
+            android:fillColor="#6366F1"
+            android:pathData="M0,0 L24,0 L24,70 L0,70 Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.3"
+            android:pathData="M4,6 L20,6 L20,10 L4,10 Z"/>
+    </group>
+    
+    <!-- Second book (Pink) - tallest, centered -->
+    <group
+        android:translateX="108"
+        android:translateY="88">
+        <path
+            android:fillColor="#EC4899"
+            android:pathData="M0,0 L28,0 L28,84 L0,84 Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.3"
+            android:pathData="M4,6 L24,6 L24,10 L4,10 Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.3"
+            android:pathData="M4,14 L20,14 L20,18 L4,18 Z"/>
+    </group>
+    
+    <!-- Third book (Green) - tilted right -->
+    <group
+        android:translateX="145"
+        android:translateY="95"
+        android:pivotX="12"
+        android:pivotY="37"
+        android:rotation="8">
+        <path
+            android:fillColor="#10B981"
+            android:pathData="M0,0 L24,0 L24,74 L0,74 Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.3"
+            android:pathData="M4,6 L20,6 L20,10 L4,10 Z"/>
+    </group>
+    
+    <!-- Fourth book (Amber) - slightly shorter -->
+    <group
+        android:translateX="178"
+        android:translateY="103"
+        android:pivotX="12"
+        android:pivotY="33"
+        android:rotation="-5">
+        <path
+            android:fillColor="#F59E0B"
+            android:pathData="M0,0 L24,0 L24,68 L0,68 Z"/>
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.3"
+            android:pathData="M4,6 L20,6 L20,10 L4,10 Z"/>
+    </group>
+    
+    <!-- Star on top of center book -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M122,60 L125,70 L136,70 L127,77 L130,87 L122,80 L114,87 L117,77 L108,70 L119,70 Z"/>
+</vector>
+

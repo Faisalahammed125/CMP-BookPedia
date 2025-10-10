@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Splash Screen Colors -->
+    <color name="splash_background">#E8EAF6</color>
+    <color name="book_indigo">#6366F1</color>
+    <color name="book_pink">#EC4899</color>
+    <color name="book_green">#10B981</color>
+    <color name="book_amber">#F59E0B</color>
+    <color name="star_yellow">#FBBF24</color>
+</resources>
+

@@ -32,6 +32,7 @@ kotlin {
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
             implementation(libs.ktor.client.okhttp)
+            implementation("androidx.core:core-splashscreen:1.0.1")
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)
