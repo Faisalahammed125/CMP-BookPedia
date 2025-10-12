@@ -1,16 +1,51 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# CMP Bookpedia
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+A Kotlin Multiplatform book search application targeting Android and iOS, built with Compose Multiplatform.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+## Project Structure
+
+* **[/composeApp](./composeApp/src)** - Shared code across platforms
+  - **[commonMain](./composeApp/src/commonMain/kotlin)** - Common Kotlin code for all platforms
+    - `book/` - Book search feature (data, domain, presentation layers)
+    - `core/` - Core utilities, networking, and DI setup
+    - `splash/` - Splash screen
+  - **[androidMain](./composeApp/src/androidMain/kotlin)** - Android-specific implementations
+  - **[iosMain](./composeApp/src/iosMain/kotlin)** - iOS-specific implementations
+
+* **[/iosApp](./iosApp/iosApp)** - iOS application entry point and SwiftUI code
+
+## Architecture
+
+The project follows **Clean Architecture** principles with clear separation of concerns:
+
+- **Presentation Layer**: Compose UI + ViewModels
+- **Domain Layer**: Business logic and repository interfaces
+- **Data Layer**: Network data sources and repository implementations
+
+### Key Technologies
+
+- **Compose Multiplatform** - Shared UI across platforms
+- **Ktor** - HTTP client with platform-specific engines (OkHttp/Darwin)
+- **Koin** - Dependency injection
+- **Coroutines & Flow** - Async operations and reactive state
+- **kotlinx.serialization** - JSON serialization
+
+## Features
+
+- 📚 Book search using OpenLibrary API
+- 🔍 Real-time search with debouncing
+- 🎨 Modern Material Design 3 UI
+- 🌐 Shared business logic across platforms
+- 💉 Dependency injection with Koin
+
+## Dependency Injection
+
+This project uses Koin for dependency injection. See [KOIN.md](./KOIN.md) for complete documentation including:
+- Quick start guide
+- Module architecture
+- Best practices
+- Testing strategies
+- Troubleshooting
 
 ### Build and Run Android Application
 

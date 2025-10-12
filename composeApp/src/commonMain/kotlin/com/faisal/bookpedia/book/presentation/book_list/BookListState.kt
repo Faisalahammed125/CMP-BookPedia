@@ -4,7 +4,7 @@ import com.faisal.bookpedia.book.domain.Book
 import com.faisal.bookpedia.core.presentation.UiText
 
 data class BookListState(
-    val searchQuery: String = "",
+    val searchQuery: String = "kotlin",
     val searchResult: List<Book> = emptyList(),
     val favoriteBooks: List<Book> = emptyList(),
     val isLoading: Boolean = false,
