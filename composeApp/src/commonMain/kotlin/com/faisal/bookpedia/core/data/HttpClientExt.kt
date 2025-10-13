@@ -2,6 +2,7 @@ package com.faisal.bookpedia.core.data
 
 import com.faisal.bookpedia.core.domain.DataError
 import com.faisal.bookpedia.core.domain.Result
+import com.faisal.bookpedia.core.util.Logger
 import io.ktor.client.call.NoTransformationFoundException
 import io.ktor.client.call.body
 import io.ktor.client.network.sockets.SocketTimeoutException
@@ -16,10 +17,13 @@ suspend inline fun <reified T> safeCall(
     val response = try {
         execute()
     } catch(e: SocketTimeoutException) {
+        Logger.e("SafeCall", "SocketTimeoutException: ${e.message}")
         return Result.Error(DataError.Remote.REQUEST_TIMEOUT)
     } catch(e: UnresolvedAddressException) {
+        Logger.e("SafeCall", "UnresolvedAddressException: ${e.message}")
         return Result.Error(DataError.Remote.NO_INTERNET)
     } catch (e: Exception) {
+        Logger.e("SafeCall", "Exception: ${e.message}")
         coroutineContext.ensureActive()
         return Result.Error(DataError.Remote.UNKNOWN)
     }
