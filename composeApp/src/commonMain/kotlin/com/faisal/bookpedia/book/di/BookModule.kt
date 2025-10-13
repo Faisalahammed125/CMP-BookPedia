@@ -4,6 +4,7 @@ import com.faisal.bookpedia.book.data.network.KtorRemoteBookDataSource
 import com.faisal.bookpedia.book.data.network.RemoteBookDataSource
 import com.faisal.bookpedia.book.data.repository.BookRepositoryImpl
 import com.faisal.bookpedia.book.domain.repository.BookRepository
+import com.faisal.bookpedia.book.presentation.book_detail.BookDetailViewModel
 import com.faisal.bookpedia.book.presentation.book_list.BookListViewModel
 import com.faisal.bookpedia.core.util.Logger
 import org.koin.core.module.dsl.singleOf
@@ -31,8 +32,9 @@ val bookModule = module {
     singleOf(::BookRepositoryImpl).bind<BookRepository>()
 
     // Presentation Layer
-    // ViewModel - factory scope (new instance per screen)
+    // ViewModels - factory scope (new instance per screen)
     viewModelOf(::BookListViewModel)
+    viewModelOf(::BookDetailViewModel)
     Logger.d("Koin", "bookModule initialized")
 }
 
