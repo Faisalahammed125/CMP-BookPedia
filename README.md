@@ -38,14 +38,23 @@ The project follows **Clean Architecture** principles with clear separation of c
 - 🌐 Shared business logic across platforms
 - 💉 Dependency injection with Koin
 
-## Dependency Injection
+## Documentation
 
+### Dependency Injection
 This project uses Koin for dependency injection. See [KOIN.md](./KOIN.md) for complete documentation including:
 - Quick start guide
 - Module architecture
 - Best practices
 - Testing strategies
 - Troubleshooting
+
+### Navigation
+The app uses type-safe Jetpack Compose Navigation. See [NAVIGATION.md](./NAVIGATION.md) for details on:
+- Route definitions
+- Screen navigation
+- Data passing strategies
+- Adding new screens
+- Best practices
 
 ### Build and Run Android Application
 
