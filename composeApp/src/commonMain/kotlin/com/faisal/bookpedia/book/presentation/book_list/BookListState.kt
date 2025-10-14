@@ -14,16 +14,14 @@ data class BookListState(
 
 private val books = (1..100).map {
     Book(
-        id = it.toString(),
+        id = it.toLong(),
         title = "Book $it",
+        subTitle = "Sub Title $it",
         imageUrl = "https://unsplash.com/photos/man-in-black-crew-neck-t-shirt-using-black-laptop-computer-b9-odQi5oDo",
         authors = listOf("Philipp Lackner"),
         description = "Description $it",
-        languages = emptyList(),
         firstPublishYear = null,
         averageRating = 4.67854,
-        ratingCount = 5,
         numPages = 100,
-        numEditions = 3
     )
 }

@@ -13,9 +13,15 @@ class BookRepositoryImpl(
 ) : BookRepository {
     override suspend fun searchBooks(query: String): Result<List<Book>, DataError.Remote> {
         return remoteBookDataSource.searchBooks(query).map { dto ->
-            dto.results.map {
+            dto.results.flatten().map {
                 it.toBook()
             }
+        }
+    }
+
+    override suspend fun getBookDetails(bookId: Long): Result<Book, DataError.Remote> {
+        return remoteBookDataSource.getBookDetails(bookId).map { dto ->
+            dto.toBook()
         }
     }
 }

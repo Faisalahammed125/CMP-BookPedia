@@ -5,5 +5,5 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class SearchBookResponseDto(
-    @SerialName("docs") val results: List<SearchedBookDto>
+    @SerialName("books") val results: List<List<SearchedBookDto>>
 )

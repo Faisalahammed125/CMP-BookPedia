@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.faisal.bookpedia.book.domain.Book
+import com.faisal.bookpedia.book.presentation.book_detail.components.InfoChip
 import com.faisal.bookpedia.core.presentation.DarkBlue
 import com.faisal.bookpedia.core.presentation.DesertWhite
 import com.faisal.bookpedia.core.presentation.SandYellow
@@ -53,7 +52,7 @@ import kotlin.math.round
 
 @Composable
 fun BookDetailScreenRoot(
-    bookId: String,
+    bookId: Long,
     onBackClick: () -> Unit,
     viewModel: BookDetailViewModel = koinViewModel { parametersOf(bookId) }
 ) {
@@ -166,49 +165,48 @@ private fun BookDetailContent(
             textAlign = TextAlign.Center
         )
         
+        // Subtitle (if available)
+        book.subTitle?.let { subtitle ->
+            if (subtitle.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = DesertWhite.copy(alpha = 0.8f),
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+        
         Spacer(modifier = Modifier.height(8.dp))
         
         // Authors
         if (book.authors.isNotEmpty()) {
             Text(
-                text = book.authors.joinToString(", "),
+                text = "by ${book.authors.joinToString(", ")}",
                 style = MaterialTheme.typography.titleMedium,
                 color = SandYellow,
                 textAlign = TextAlign.Center
             )
         }
         
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(24.dp))
         
-        // Rating and Info Row
+        // Info Chips Row
         Row(
-            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically
         ) {
             // Rating
             book.averageRating?.let { rating ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.Star,
-                        contentDescription = "Rating",
-                        tint = SandYellow,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = "${round(rating * 10) / 10.0}",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = DesertWhite,
-                        fontWeight = FontWeight.Medium
-                    )
-                    book.ratingCount?.let { count ->
-                        Text(
-                            text = " ($count)",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = DesertWhite.copy(alpha = 0.7f)
-                        )
-                    }
-                }
+                val scaledRating = rating * 5
+                val displayRating = (round(scaledRating * 10) / 10.0)
+                InfoChip(
+                    label = "Rating",
+                    value = displayRating.toString(),
+                    icon = Icons.Default.Star
+                )
             }
             
             // Pages
@@ -219,58 +217,40 @@ private fun BookDetailContent(
                 )
             }
             
-            // Editions
-            InfoChip(
-                label = "Editions",
-                value = book.numEditions.toString()
-            )
+            // First Published Year
+            book.firstPublishYear?.let { year ->
+                InfoChip(
+                    label = "Published",
+                    value = year
+                )
+            }
         }
         
         Spacer(modifier = Modifier.height(24.dp))
         
-        // Details Section
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
-                .background(DesertWhite.copy(alpha = 0.1f))
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            // First Published Year
-            book.firstPublishYear?.let { year ->
-                DetailRow(
-                    label = "First Published",
-                    value = year
-                )
-            }
-            
-            // Languages
-            if (book.languages.isNotEmpty()) {
-                DetailRow(
-                    label = "Languages",
-                    value = book.languages.joinToString(", ")
-                )
-            }
-            
-            // Description
-            book.description?.let { description ->
-                if (description.isNotEmpty()) {
-                    Column {
-                        Text(
-                            text = "Description",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = SandYellow
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        Text(
-                            text = description,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = DesertWhite,
-                            lineHeight = MaterialTheme.typography.bodyMedium.lineHeight.times(1.5f)
-                        )
-                    }
+        // Description Section
+        book.description?.let { description ->
+            if (description.isNotEmpty()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(DesertWhite.copy(alpha = 0.1f))
+                        .padding(16.dp)
+                ) {
+                    Text(
+                        text = "About this book",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = SandYellow
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(
+                        text = description,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = DesertWhite,
+                        lineHeight = MaterialTheme.typography.bodyLarge.lineHeight.times(1.6f)
+                    )
                 }
             }
         }
@@ -279,52 +259,8 @@ private fun BookDetailContent(
     }
 }
 
-@Composable
-private fun InfoChip(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = DesertWhite
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodySmall,
-            color = DesertWhite.copy(alpha = 0.7f)
-        )
-    }
-}
 
-@Composable
-private fun DetailRow(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.bodyLarge,
-            fontWeight = FontWeight.Medium,
-            color = SandYellow
-        )
-        Text(
-            text = value,
-            style = MaterialTheme.typography.bodyLarge,
-            color = DesertWhite
-        )
-    }
-}
+
+
 
 

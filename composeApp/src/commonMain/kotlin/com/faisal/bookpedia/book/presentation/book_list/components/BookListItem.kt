@@ -125,11 +125,13 @@ fun BookListItem(
                     )
                 }
                 book.averageRating?.let { rating ->
+                    val scaledRating = rating * 5
+                    val displayRating = (round(scaledRating * 10) / 10.0)
                     Row(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "${round(rating * 10) / 10.0}",
+                            text = displayRating.toString(),
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Icon(

@@ -1,24 +1,33 @@
 package com.faisal.bookpedia.book.data.mappers
 
+import com.faisal.bookpedia.book.data.dto.BookDetailsDto
 import com.faisal.bookpedia.book.data.dto.SearchedBookDto
 import com.faisal.bookpedia.book.domain.Book
 
 fun SearchedBookDto.toBook(): Book {
     return Book(
-        id = id.substringAfterLast("/"),
+        id = id,
         title = title,
-        imageUrl = if (coverKey != null) {
-            "https://covers.openlibrary.org/b/olid/${coverKey}-L.jpg"
-        } else {
-            "https://covers.openlibrary.org/b/id/${coverAlternativeKey}-L.jpg"
-        },
-        authors = authorNames ?: emptyList(),
+        subTitle = subtitle,
+        imageUrl = image ?: "",
+        authors = authors?.map { dto -> dto.name } ?: emptyList(),
         description = null,
-        languages = languages ?: emptyList(),
-        firstPublishYear = firstPublishYear.toString(),
-        averageRating = ratingsAverage,
-        ratingCount = ratingsCount,
-        numPages = numPagesMedian,
-        numEditions = numEditions ?: 0
+        averageRating = rating?.average?.toDouble(),
+        firstPublishYear = null,
+        numPages = null,
+    )
+}
+
+fun BookDetailsDto.toBook(): Book {
+    return Book(
+        id = id,
+        title = title,
+        subTitle = subtitle,
+        imageUrl = image ?: "",
+        authors = authors?.map { dto -> dto.name } ?: emptyList(),
+        description = description,
+        averageRating = rating?.average?.toDouble(),
+        firstPublishYear = publishDate.toString(),
+        numPages = numberOfPages?.toInt(),
     )
 }

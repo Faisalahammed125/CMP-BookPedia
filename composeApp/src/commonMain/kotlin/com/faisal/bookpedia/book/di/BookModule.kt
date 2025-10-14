@@ -1,5 +1,6 @@
 package com.faisal.bookpedia.book.di
 
+import com.faisal.bookpedia.BuildKonfig
 import com.faisal.bookpedia.book.data.network.KtorRemoteBookDataSource
 import com.faisal.bookpedia.book.data.network.RemoteBookDataSource
 import com.faisal.bookpedia.book.data.repository.BookRepositoryImpl
@@ -26,7 +27,13 @@ val bookModule = module {
     Logger.d("Koin", "Initializing bookModule")
     // Data Layer
     // Single instance of remote data source (network calls)
-    singleOf(::KtorRemoteBookDataSource).bind<RemoteBookDataSource>()
+    single<RemoteBookDataSource> {
+        KtorRemoteBookDataSource(
+            httpClient = get(),
+            baseUrl = BuildKonfig.BASE_URL,
+            apiKey = BuildKonfig.API_KEY
+        )
+    }
 
     // Single instance of repository (business logic + data coordination)
     singleOf(::BookRepositoryImpl).bind<BookRepository>()

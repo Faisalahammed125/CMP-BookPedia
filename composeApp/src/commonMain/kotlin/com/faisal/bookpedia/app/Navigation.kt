@@ -8,7 +8,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import com.faisal.bookpedia.book.domain.BookCache
 import com.faisal.bookpedia.book.presentation.book_detail.BookDetailScreenRoot
 import com.faisal.bookpedia.book.presentation.book_list.BookListScreenRoot
 import com.faisal.bookpedia.splash.presentation.SplashScreen
@@ -31,8 +30,6 @@ fun NavigationRoot(navController: NavHostController = rememberNavController()) {
         composable<Route.BookList> {
             BookListScreenRoot(
                 onBookClick = { book ->
-                    // Cache the book data for the detail screen
-                    BookCache.put(book)
                     navController.navigate(Route.BookDetail(bookId = book.id))
                 }
             )
