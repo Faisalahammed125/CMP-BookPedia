@@ -18,8 +18,7 @@ dependencies {
     compileOnly(libs.kotlin.gradlePlugin)           // For Kotlin Multiplatform support
     compileOnly(libs.compose.gradlePlugin)          // For Compose Multiplatform
     compileOnly(libs.buildkonfig.gradlePlugin)      // For Build Config
-    compileOnly("com.codingfeline.buildkonfig:buildkonfig-compiler:0.15.2")
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.5.1")
+    compileOnly(libs.buildkonfig.compiler)
 }
 
 

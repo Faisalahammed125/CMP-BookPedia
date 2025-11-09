@@ -26,6 +26,9 @@ class KotlinMultiplatformConventionPlugin : Plugin<Project> {
                             implementation(libs.findLibrary("koin-compose-viewmodel").get())
                             implementation(libs.findLibrary("koin-core").get())
                             implementation(libs.findLibrary("kotlinx-serialization-json").get())
+                            //implementation("")
+                            implementation("io.github.mirzemehdi:kmpnotifier:1.6.0")
+
                             implementation(libs.findBundle("ktor").get())
                             implementation(libs.findBundle("coil").get())
                         }
