@@ -10,6 +10,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.faisal.bookpedia.book.presentation.book_detail.BookDetailScreenRoot
 import com.faisal.bookpedia.book.presentation.book_list.BookListScreenRoot
+import com.faisal.bookpedia.core.notification.NotificationTestScreen
 import com.faisal.bookpedia.splash.presentation.SplashScreen
 
 @Composable
@@ -22,7 +23,7 @@ fun NavigationRoot(navController: NavHostController = rememberNavController()) {
             SplashScreen(
                 onTimeout = {
                     navController.popBackStack()
-                    navController.navigate(Route.BookList)
+                    navController.navigate(Route.NotificationTest)
                 }
             )
         }
@@ -52,6 +53,14 @@ fun NavigationRoot(navController: NavHostController = rememberNavController()) {
                 bookId = route.bookId,
                 onBackClick = {
                     navController.navigateUp()
+                }
+            )
+        }
+
+        composable<Route.NotificationTest> {
+            NotificationTestScreen(
+                onContinueToApp = {
+                    navController.navigate(Route.BookList)
                 }
             )
         }

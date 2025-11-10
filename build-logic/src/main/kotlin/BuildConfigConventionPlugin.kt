@@ -26,7 +26,11 @@ class BuildConfigConventionPlugin : Plugin<Project> {
                         "BASE_URL",
                         localProperties.getProperty("book.base.url", "")
                     )
-                    buildConfigField(STRING, "API_KEY", "")
+                    buildConfigField(
+                        STRING,
+                        "API_KEY",
+                        localProperties.getProperty("book.api.key", "")
+                    )
                 }
 
             }

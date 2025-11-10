@@ -12,6 +12,9 @@ sealed interface Route {
 
     @Serializable
     data class BookDetail(val bookId: Long) : Route
+    
+    @Serializable
+    data object NotificationTest : Route
 }
 
 

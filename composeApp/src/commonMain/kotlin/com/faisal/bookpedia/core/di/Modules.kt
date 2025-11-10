@@ -16,11 +16,13 @@ expect val platformModule: Module
  * Modules are organized by:
  * - Platform: Platform-specific implementations (Android/iOS)
  * - Network: HTTP client and networking
+ * - Core: Core services (Notifications, etc.)
  * - Features: Feature-specific modules (Book, etc.)
  */
 fun appModules() = listOf(
     platformModule,
     networkModule,
+    notificationModule,
     bookModule
 )
 
